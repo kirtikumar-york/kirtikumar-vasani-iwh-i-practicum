@@ -1,6 +1,6 @@
 # Integrating With HubSpot I: Foundations Practicum
 
-A Node.js and Express application that creates, retrieves, and displays custom object records in a HubSpot developer test account. The application uses Pug templates and the HubSpot CRM API.
+A Node.js and Express application for managing **Plants** in a HubSpot custom object. The application retrieves plant records from the HubSpot CRM API and provides a Pug form for creating new records.
 
 **Author:** kirtikumar vasani
 
@@ -8,10 +8,11 @@ A Node.js and Express application that creates, retrieves, and displays custom o
 
 ## Features
 
-- Displays Plants detail stored in a HubSpot custom object
-- Provides a form to add new custom object records
-- Creates records through the HubSpot CRM API
-- Uses environment variables to keep private credentials out of source control
+- Lists plants stored in the HubSpot custom object
+- Displays plant name, leaf color, and plant type
+- Provides a form for adding plants
+- Uses Axios to communicate with the HubSpot CRM API
+- Loads credentials securely from environment variables
 
 ## Technologies
 
@@ -21,19 +22,25 @@ A Node.js and Express application that creates, retrieves, and displays custom o
 - Axios
 - dotenv
 
+## Custom Object Properties
+
+The HubSpot custom object uses these properties:
+
+| Property | Field Name | Value Type |
+|---|---|---|
+| Plant Name | `plant_name` | Text |
+| Leaf Color | `leaf_color` | Text |
+| Plant Type | `type` | Text |
+
 ## Prerequisites
 
 - Node.js and npm
 - A HubSpot developer test account
-- A private app with permission to read and write the custom object
-- A custom object type with the following properties:
-  - `name` — text
-  - `bio` — text
-  - `power_level` — number
+- A HubSpot private app with read and write access to the custom object
 
 ## Setup
 
-1. Clone the repository:
+1. Clone the repository and enter the project directory:
 
    ```bash
    git clone <repository-url>
@@ -53,24 +60,22 @@ A Node.js and Express application that creates, retrieves, and displays custom o
    CUSTOM_OBJECT_TYPE_ID=your_custom_object_type_id
    ```
 
-   The custom object type ID should match the object ID used in your HubSpot test account.
-
 4. Start the application:
 
    ```bash
    node index.js
    ```
 
-5. Open http://localhost:3000 in your browser.
+5. Visit http://localhost:3000.
 
 ## Routes
 
 | Method | Route | Description |
 |---|---|---|
-| `GET` | `/` | Retrieves and displays custom object records |
-| `GET` | `/update-cobj` | Displays the create-record form |
-| `POST` | `/update-cobj` | Creates a new custom object record and redirects to the homepage |
+| `GET` | `/` | Retrieves and displays plant records |
+| `GET` | `/update-cobj` | Displays the form for adding a plant |
+| `POST` | `/update-cobj` | Creates a plant record and redirects to the homepage |
 
 ## Security
 
-Do not add your HubSpot private app access token to the repository or commit it to version control. The `.env` file is excluded by `.gitignore`.
+Never commit `.env` or your HubSpot private app access token to GitHub. The `.env` file is already included in `.gitignore`.
